@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Álvaro & Leydi | Nuestra Boda</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--gold:#c9a66b;
+--cream:#faf7f2;
+--brown:#6f5646;
+--text:#444;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:var(--cream);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('assets/hero.jpeg');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:6rem;
+}
+
+.hero p{
+letter-spacing:4px;
+}
+
+/* ================= SECTIONS ================= */
+
+.section{
+max-width:1200px;
+margin:auto;
+padding:100px 20px;
+text-align:center;
+}
+
+.title{
+font-family:'Cormorant Garamond',serif;
+font-size:3.5rem;
+color:var(--brown);
+}
+
+.divider{
+width:120px;
+height:2px;
+background:var(--gold);
+margin:20px auto 40px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+max-width:900px;
+margin:auto;
+}
+
+/* ================= COUNTDOWN ================= */
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:20px;
+min-width:120px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.box span{
+display:block;
+font-size:2.5rem;
+font-weight:bold;
+color:var(--gold);
+}
+
+/* ================= GALLERY ================= */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:auto;
+object-fit:contain;
+border-radius:20px;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:var(--gold);
+color:white;
+text-decoration:none;
+border-radius:40px;
+margin-top:20px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:var(--brown);
+color:white;
+padding:80px 20px;
+text-align:center;
+}
+
+footer h2{
+font-family:'Cormorant Garamond',serif;
+font-size:4rem;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:4rem;
+}
+
+.title{
+font-size:2.5rem;
+}
+
+}
+
+/* ================= PORTADA PREMIUM ================= */
+
+#welcome-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+color:white;
+
+z-index:99999;
+}
+
+/* Fondo con zoom lento */
+
+#welcome-screen::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.45)
+),
+url('assets/hero.jpeg');
+
+background-size:cover;
+background-position:center;
+
+animation:zoomBackground 18s ease-in-out infinite alternate;
+
+z-index:-2;
+}
+
+/* Capa oscura elegante */
+
+#welcome-screen::after{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+radial-gradient(
+circle,
+transparent 0%,
+rgba(0,0,0,.85) 100%
+);
+
+z-index:-1;
+}
+
+/* Caja central */
+
+.welcome-content{
+
+padding:50px 40px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,.15);
+
+border-radius:30px;
+
+max-width:700px;
+
+animation:fadeUp 1.8s ease;
+}
+
+.welcome-content p{
+
+letter-spacing:4px;
+
+font-size:.95rem;
+
+margin-bottom:15px;
+
+text-transform:uppercase;
+}
+
+.welcome-content h1{
+
+font-family:'Cormorant Garamond',serif;
+
+font-size:4rem;
+
+font-weight:600;
+
+margin-bottom:15px;
+
+letter-spacing:2px;
+
+color:#fff;
+
+text-shadow:
+0 0 10px rgba(255,255,255,.2),
+0 0 20px rgba(201,166,107,.4),
+0 0 40px rgba(201,166,107,.3),
+0 5px 25px rgba(0,0,0,.6);
+
+animation:
+fadeInNames 2s ease forwards,
+goldGlow 4s ease-in-out infinite;
+
+opacity:0;
+}
+
+.welcome-content h2{
+
+font-weight:300;
+
+margin-bottom:35px;
+}
+
+/* Botón Premium */
+
+.enter-btn{
+
+position:relative;
+
+overflow:hidden;
+
+padding:18px 50px;
+
+border:none;
+
+border-radius:50px;
+
+background:var(--gold);
+
+color:white;
+
+font-size:1rem;
+
+font-weight:500;
+
+cursor:pointer;
+
+transition:.4s;
+}
+
+.enter-btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 10px 25px rgba(201,166,107,.4);
+}
+
+/* Efecto brillo */
+
+.enter-btn::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:-100%;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.5),
+transparent
+);
+
+transition:.8s;
+}
+
+.enter-btn:hover::before{
+
+left:100%;
+}
+
+/* Animaciones */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes zoomBackground{
+
+from{
+transform:scale(1);
+}
+
+to{
+transform:scale(1.12);
+}
+
+}
+
+@keyframes fadeInNames{
+
+0%{
+opacity:0;
+transform:translateY(40px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes goldGlow{
+
+0%{
+text-shadow:
+0 0 10px rgba(255,255,255,.2),
+0 0 20px rgba(201,166,107,.3),
+0 0 40px rgba(201,166,107,.2),
+0 5px 25px rgba(0,0,0,.6);
+}
+
+50%{
+text-shadow:
+0 0 20px rgba(255,255,255,.4),
+0 0 40px rgba(201,166,107,.8),
+0 0 80px rgba(201,166,107,.5),
+0 5px 25px rgba(0,0,0,.6);
+}
+
+100%{
+text-shadow:
+0 0 10px rgba(255,255,255,.2),
+0 0 20px rgba(201,166,107,.3),
+0 0 40px rgba(201,166,107,.2),
+0 5px 25px rgba(0,0,0,.6);
+}
+}
+/* Responsive */
+
+@media(max-width:768px){
+
+.welcome-content{
+padding:35px 25px;
+}
+
+.welcome-content h1{
+font-size:3.8rem;
+}
+
+.welcome-content p{
+font-size:.8rem;
+letter-spacing:2px;
+}
+
+}
+
+.couple-names span{
+display:inline-block;
+opacity:0;
+animation:letterReveal 1.5s forwards;
+}
+
+.couple-names span:nth-child(1){
+animation-delay:.3s;
+}
+
+.couple-names span:nth-child(2){
+animation-delay:.8s;
+color:#c9a66b;
+margin:0 15px;
+}
+
+.couple-names span:nth-child(3){
+animation-delay:1.3s;
+}
+
+@keyframes letterReveal{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE INGRESO -->
+<div id="welcome-screen">
+
+<div class="welcome-content">
+
+<p>NUESTRA BODA</p>
+
+<h1 class="couple-names">
+<span>Álvaro</span>
+
+<span class="ampersand">&</span>
+
+<span>Leydi</span>
+</h1>
+
+<!--<h2>11 y 12 de Julio de 2026</h2> -->
+
+<button class="enter-btn" onclick="enterInvitation()">
+💌 Abrir Invitación
+</button>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<p>NUESTRA BODA</p>
+
+<h1>Alvaro & Leydi</h1>
+
+<h3>11 y 12 de Julio de 2026</h3>
+
+</div>
+
+</section>
+
+<!-- MENSAJE -->
+
+<section class="section">
+
+<h2 class="title">Nos Casamos</h2>
+
+<div class="divider"></div>
+
+<div class="card">
+
+<p>
+Con la bendición de Dios y de nuestros padres,
+queremos compartir con ustedes uno de los momentos
+más importantes de nuestras vidas.
+</p>
+
+<br><br>
+
+<strong>Renato Castro Sánchez (†)</strong><br>
+Valeriana Vargas Cornejo
+
+<br><br>
+
+<strong>Pascual Choque Marcos</strong><br>
+Valentina Machado Coaquira
+
+</div>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="section">
+
+<h2 class="title">Cuenta Regresiva</h2>
+
+<div class="divider"></div>
+
+<div class="countdown">
+
+<div class="box">
+<span id="days">0</span>
+Días
+</div>
+
+<div class="box">
+<span id="hours">0</span>
+Horas
+</div>
+
+<div class="box">
+<span id="minutes">0</span>
+Minutos
+</div>
+
+<div class="box">
+<span id="seconds">0</span>
+Segundos
+</div>
+
+</div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section class="section">
+
+<h2 class="title">Nuestra Historia</h2>
+
+<div class="divider"></div>
+
+<div class="gallery">
+
+<img src="assets/foto1.jpeg">
+
+
+</div>
+
+</section>
+
+<!-- CEREMONIA -->
+
+<section class="section">
+
+<h2 class="title">Ceremonia Religiosa</h2>
+
+<div class="divider"></div>
+
+<div class="card">
+
+<h3>⛪ Parroquia San Pedro</h3>
+
+<br>
+
+<p>Sábado 11 de Julio de 2026</p>
+
+<p>14:30 hrs.</p>
+
+<p>Sacaba – Cochabamba</p>
+
+<a href="https://maps.app.goo.gl/yt9dJ67hy3JKsPCa8" target="_blank" class="btn">
+Ver Mapa
+</a>
+
+</div>
+
+</section>
+
+<!-- RECEPCION -->
+
+<section class="section">
+
+<h2 class="title">Recepción</h2>
+
+<div class="divider"></div>
+
+<div class="card">
+
+<h3>🎉 Salón de Eventos Los Pinos</h3>
+
+<br>
+
+<p>
+Después de la ceremonia los esperamos para celebrar
+juntos este momento inolvidable.
+</p>
+
+<br>
+
+<p>
+Avenida Barrientos,
+una cuadra antes del surtidor Santa Rosa de Lima.
+</p>
+
+<a href="https://maps.app.goo.gl/NH3WLJLUbLMxAppA8" target="_blank" class="btn">
+Cómo Llegar
+</a>
+
+</div>
+
+</section>
+
+<!-- RSVP -->
+
+<section class="section">
+
+<h2 class="title">Confirmación</h2>
+
+<div class="divider"></div>
+
+<a
+class="btn"
+href="https://wa.me/59176427227?text=Confirmo%20mi%20asistencia"
+target="_blank">
+
+Confirmar por WhatsApp
+
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Álvaro & Leydi</h2>
+
+<br>
+
+<p>
+Gracias por acompañarnos en este día tan especial.
+</p>
+
+</footer>
+
+<!-- AUDIO -->
+
+<audio id="music" loop>
+<source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* REPRODUCIR MUSICA AL PRIMER CLICK */
+function enterInvitation(){
+
+const music = document.getElementById('music');
+
+music.play().catch(error=>{
+console.log(error);
+});
+
+document.getElementById('welcome-screen').style.opacity = "0";
+
+setTimeout(()=>{
+
+document.getElementById('welcome-screen').style.display = "none";
+
+},800);
+
+}
+
+function enterInvitation(){
+
+const music = document.getElementById('music');
+
+music.play().catch(()=>{});
+
+const screen =
+document.getElementById('welcome-screen');
+
+screen.style.opacity = "0";
+
+setTimeout(()=>{
+
+screen.style.display = "none";
+
+},800);
+
+}
+/* COUNTDOWN */
+
+const targetDate =
+new Date("2026-07-11T14:30:00").getTime();
+
+setInterval(() => {
+
+const now = new Date().getTime();
+
+const distance = targetDate - now;
+
+document.getElementById('days').innerHTML =
+Math.floor(distance / (1000*60*60*24));
+
+document.getElementById('hours').innerHTML =
+Math.floor((distance % (1000*60*60*24))
+/ (1000*60*60));
+
+document.getElementById('minutes').innerHTML =
+Math.floor((distance % (1000*60*60))
+/ (1000*60));
+
+document.getElementById('seconds').innerHTML =
+Math.floor((distance % (1000*60))
+/ 1000);
+
+},1000);
+
+</script>
+
+</body>
+</html>
